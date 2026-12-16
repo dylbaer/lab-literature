@@ -434,7 +434,7 @@ a.ct-r:hover .ct-name b{color:var(--violet-deep)}
 .ct-h button{border:0;background:none;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;display:inline-flex;gap:4px;align-items:center}
 .ct-h button:hover{color:var(--ink)}
 .ct-h button.on{color:var(--violet-deep)}
-.ct-h button.on::after{content:"‚Üì"}
+.ct-h button.on::after{content:"↓"}
 .num{text-align:right;justify-content:flex-end;font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink-2)}
 .ct-name{display:flex;gap:11px;align-items:center;min-width:0}
 .ct-name>span:last-child{min-width:0}
@@ -1078,17 +1078,17 @@ a.wb-r:hover .wb-co b{color:var(--violet-deep)}
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="#home" aria-label="Lab Literature home"><span class="brand-mark">üß¨</span><span class="bn">Lab Literature</span></a>
+    <a class="brand" href="#home" aria-label="Lab Literature home"><span class="brand-mark">🧬</span><span class="bn">Lab Literature</span></a>
     <nav class="nav" id="nav" aria-label="Sections"></nav>
     <button class="kbtn" id="openPalette" type="button" aria-label="Search everything">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <span class="txt">Search everything</span><kbd>‚åòK</kbd>
+      <span class="txt">Search everything</span><kbd>⌘K</kbd>
     </button>
   </div>
 </header>
 
 <main class="page" id="view">
-  <div class="empty"><div class="big">üß¨</div><b>Loading your literature‚Ä¶</b></div>
+  <div class="empty"><div class="big">🧬</div><b>Loading your literature…</b></div>
 </main>
 
 <footer id="footer"></footer>
@@ -1100,24 +1100,24 @@ a.wb-r:hover .wb-co b{color:var(--violet-deep)}
   <div class="modal" role="dialog" aria-label="Search everything">
     <div class="pal-in">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="palInput" type="text" placeholder="Search papers, trials, companies, deals, episodes‚Ä¶" autocomplete="off" spellcheck="false">
+      <input id="palInput" type="text" placeholder="Search papers, trials, companies, deals, episodes…" autocomplete="off" spellcheck="false">
       <kbd>esc</kbd>
     </div>
     <div class="pal-res" id="palRes"></div>
-    <div class="pal-foot"><span><kbd>‚Üë</kbd> <kbd>‚Üì</kbd> move</span><span><kbd>‚Üµ</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+    <div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
   </div>
 </div>
 <div class="modal-bg" id="keysModal" aria-hidden="true">
   <div class="modal keys" role="dialog" aria-label="Keyboard shortcuts">
     <h3>Keyboard shortcuts</h3>
-    <div class="kr"><span>Search everything</span><span><kbd>‚åò</kbd> <kbd>K</kbd></span></div>
+    <div class="kr"><span>Search everything</span><span><kbd>⌘</kbd> <kbd>K</kbd></span></div>
     <div class="kr"><span>Search this page</span><kbd>/</kbd></div>
     <div class="kr"><span>Next / previous paper</span><span><kbd>j</kbd> <kbd>k</kbd></span></div>
     <div class="kr"><span>Open paper</span><kbd>o</kbd></div>
     <div class="kr"><span>Expand abstract</span><kbd>e</kbd></div>
     <div class="kr"><span>Save / unsave</span><kbd>s</kbd></div>
     <div class="kr"><span>Mark read / unread</span><kbd>x</kbd></div>
-    <div class="kr"><span>Jump to section</span><span><kbd>1</kbd>‚Äì<kbd>8</kbd></span></div>
+    <div class="kr"><span>Jump to section</span><span><kbd>1</kbd>–<kbd>8</kbd></span></div>
     <div class="kr"><span>This help</span><kbd>?</kbd></div>
   </div>
 </div>
@@ -1304,11 +1304,11 @@ function topFam(p) {
   return TOP_FAMS.indexOf(f) !== -1 ? f : null;
 }
 function famLegend() {
-  return '<span class="fam-lg" data-tip="Top-tier journals get a coloured edge and name">' + [[FAM.nature, "Nature"], [FAM.cell, "Cell Press"], [FAM.science, "Science"], [FAM.clin, "NEJM ¬∑ Lancet ¬∑ JAMA"]]
+  return '<span class="fam-lg" data-tip="Top-tier journals get a coloured edge and name">' + [[FAM.nature, "Nature"], [FAM.cell, "Cell Press"], [FAM.science, "Science"], [FAM.clin, "NEJM · Lancet · JAMA"]]
     .map(x => '<span><i style="background:' + x[0].c + '"></i>' + x[1] + "</span>").join("") + "</span>";
 }
 function famStyle(f) { return "--fam:" + f.c + ";--fam-ink:" + f.ink + ";--fam-tint:" + f.t; }
-const TOPIC_ICON_FALLBACK = { aav: "ü¶†", circuits: "üßÆ", synbio: "üß¨", nonviral: "üíâ", viral: "üî¨", cmc: "üè≠", hcc: "üéØ", immuno: "üõ°Ô∏è" };
+const TOPIC_ICON_FALLBACK = { aav: "🦠", circuits: "🧮", synbio: "🧬", nonviral: "💉", viral: "🔬", cmc: "🏭", hcc: "🎯", immuno: "🛡️" };
 
 /* Topic identity colours: the reference categorical palette in fixed topic order (its adjacent pairs pass
    the colour-blind checks). c marks shapes, ink is the text-safe shade (at least 4.5:1 on soft), soft is
@@ -1372,7 +1372,7 @@ const IND_RULES = [
   ["Myeloma", "Blood cancers", /myeloma/],
   ["Other blood cancers", "Blood cancers", /b[- ]cell malignan|ha?ematolog\w* (malignan|cancer|neoplasm)|myelodysplast|\bmds\b|myeloproliferative|blastic plasmacytoid|lymphoproliferative/],
   ["Haemophilia", "Blood disorders", /ha?emophilia/],
-  ["Sickle cell / Œ≤-thal", "Blood disorders", /sickle|thalass/],
+  ["Sickle cell / β-thal", "Blood disorders", /sickle|thalass/],
   ["Other blood disorders", "Blood disorders", /thrombocytopen|purpura|ana?emia|fanconi|diamond-?blackfan|pyruvate kinase|neutropenia|von willebrand|hematologic diseases|blood coagulation disorders|blood platelet disorders/],
   ["Muscular dystrophy", "Neuro & muscle", /duchenne|muscular dystrophy|becker|limb[- ]girdle/],
   ["SMA", "Neuro & muscle", /spinal muscular atrophy|\bsma\b/],
@@ -1389,7 +1389,7 @@ const IND_RULES = [
   ["Heart", "Heart & lipids", /cardiomyopath|heart failure|danon|arrhythm|tachycardia|long qt|amyloidosis|transthyretin|cardiovascular diseases|heart diseases/],
   ["Lipids / CV risk", "Heart & lipids", /hypercholesterol|lipoprotein|lp\(a\)|hyperlipid|atheroscl|hypertriglycerid/],
   ["Primary immunodeficiency", "Immune", /immunodeficien|\bx?-?scid\b|granulomatous disease|wiskott|leukocyte adhesion|hemophagocytic|immunologic deficiency/],
-  ["Lupus & autoimmune", "Immune", /lupus|\bsle\b|autoimmun|rheumatoid|myasthenia|systemic sclerosis|\bssc\b|sj[o√∂]gren|myositis|inflammatory myopath|vasculitis|multiple sclerosis|nephritis|neuromyelitis|pemphigus|crohn|colitis/],
+  ["Lupus & autoimmune", "Immune", /lupus|\bsle\b|autoimmun|rheumatoid|myasthenia|systemic sclerosis|\bssc\b|sj[oö]gren|myositis|inflammatory myopath|vasculitis|multiple sclerosis|nephritis|neuromyelitis|pemphigus|crohn|colitis/],
   ["HIV", "Infectious", /\bhiv\b|human immunodeficiency/],
   ["Hepatitis B", "Infectious", /hepatitis b|\bhbv\b/],
   ["COVID & respiratory", "Infectious", /covid|sars-cov|coronavirus|influenza|\brsv\b|respiratory syncytial/],
@@ -1404,7 +1404,7 @@ IND_RULES.forEach(r => { IND_AREA[r[0]] = r[1]; });
 const TGT_RULES = [
   ["IL-12", /\bil-?12\b|interleukin[- ]?12\b/], ["IL-15", /\bil-?15\b|interleukin[- ]?15\b/], ["IL-2", /\bil-?2\b|interleukin[- ]?2\b|aldesleukin/],
   ["IL-7", /\bil-?7\b|interleukin[- ]?7\b/], ["IL-18", /\bil-?18\b|interleukin[- ]?18\b/], ["IL-21", /\bil-?21\b/],
-  ["IL-13RŒ±2", /il-?13 ?r|il13ra2|il-13 receptor/], ["IFN", /interferon|\bifn/], ["GM-CSF", /gm-?csf/],
+  ["IL-13Rα2", /il-?13 ?r|il13ra2|il-13 receptor/], ["IFN", /interferon|\bifn/], ["GM-CSF", /gm-?csf/],
   ["CD19", /\bcd-?19\b/], ["CD20", /\bcd-?20\b/], ["CD22", /\bcd-?22\b/], ["BCMA", /\bbcma\b/], ["GPRC5D", /gprc5d/],
   ["CD7", /\bcd-?7\b/], ["CD70", /\bcd-?70\b/], ["CD5", /\bcd-?5\b/], ["CD30", /\bcd-?30\b/], ["CD33 / CD123", /\bcd-?33\b|\bcd-?123\b/],
   ["CD38", /\bcd-?38\b/], ["CD47", /\bcd-?47\b/],
@@ -1420,7 +1420,7 @@ const TGT_RULES = [
   ["CEP290", /cep290/], ["GBA1", /\bgba1?\b|glucocerebrosidase/], ["GLA", /\bgla\b|alpha-?galactosidase|fabry/], ["GAA", /\bgaa\b|pompe|acid alpha-?glucosidase/],
   ["CFTR", /\bcftr\b|cystic fibrosis/], ["AADC", /\baadc\b|aromatic l-amino/], ["HTT", /\bhtt\b|huntingtin/], ["SOD1", /\bsod1\b/],
   ["Frataxin", /frataxin|\bfxn\b|friedreich/], ["TTR", /\bttr\b|transthyretin/], ["PCSK9", /pcsk9/], ["ANGPTL3", /angptl3/], ["Lp(a)", /lp\(a\)|lipoprotein\(a\)/],
-  ["HBB / BCL11A", /beta-?globin|Œ≤-globin|\bhbb\b|bcl11a|sickle|thalass/], ["HBV", /hepatitis b|\bhbv\b/], ["HIV", /\bhiv\b/], ["Otoferlin", /otoferlin|\botof\b/]
+  ["HBB / BCL11A", /beta-?globin|β-globin|\bhbb\b|bcl11a|sickle|thalass/], ["HBV", /hepatitis b|\bhbv\b/], ["HIV", /\bhiv\b/], ["Otoferlin", /otoferlin|\botof\b/]
 ];
 const MOD_RULES = [
   ["In vivo CAR", /in vivo car/], ["CAR-T", /\bcar[- ]?t\b|chimeric antigen receptor/], ["CAR-NK", /car[- ]?nk/], ["TCR-T", /\btcr[- ]?t\b|t[- ]cell receptor/],
@@ -1463,7 +1463,7 @@ function trialTags(t) {
     cands = typed.length ? typed : cands.filter(x => !IV_NOT_PRODUCT.test(x[1]));
   }
   let drug = (cands[0] || [""])[0];
-  drug = drug.replace(/\s*[-‚Äì:,]?\s*\(?\b(low|high|mid|medium|middle|starting|escalating)[- ]dose\b.*$/i, "").replace(/\s+(injection|treatment|infusion)$/i, "");
+  drug = drug.replace(/\s*[-–:,]?\s*\(?\b(low|high|mid|medium|middle|starting|escalating)[- ]dose\b.*$/i, "").replace(/\s+(injection|treatment|infusion)$/i, "");
   if (drug.length > 32 && /:\s/.test(drug)) drug = drug.split(/:\s/)[0];
   drug = drug.replace(/^(dose level \d+|single dose[^,]*? of|cohort \w+|arm \w+)[,:]?\s+/i, "").replace(/\s+(at\s.*|dose\s*\d.*)$/i, "");
   return (t._tg = { inds: inds, tgts: tgts, mods: mods, drug: drug });
@@ -1476,10 +1476,10 @@ function tagChips(t, link) {
     : '<button class="' + cls + '" data-act="' + act + '" data-v="' + esc(v) + '" data-tip="' + esc(tip) + '">' + inner + "</button>";
   let h = "";
   const ind = g.inds[0];
-  if (ind && ind !== "Other") h += chip("ichip", "tr-ind", ind, (g.inds.length > 1 ? "Also: " + g.inds.slice(1).join(", ") + "\n" : "") + "Indication ¬∑ click to show only " + ind,
+  if (ind && ind !== "Other") h += chip("ichip", "tr-ind", ind, (g.inds.length > 1 ? "Also: " + g.inds.slice(1).join(", ") + "\n" : "") + "Indication · click to show only " + ind,
     esc(ind) + (g.inds.length > 1 ? '<span class="more">+' + (g.inds.length - 1) + "</span>" : ""));
-  g.tgts.slice(0, 2).forEach(x => { h += chip("gchip", "tr-tgt", x, "Target ¬∑ click to show only " + x, esc(x)); });
-  if (!g.tgts.length && g.mods.length) h += chip("gchip mod", "tr-tgt", g.mods[0], "Modality ¬∑ click to show only " + g.mods[0], esc(g.mods[0]));
+  g.tgts.slice(0, 2).forEach(x => { h += chip("gchip", "tr-tgt", x, "Target · click to show only " + x, esc(x)); });
+  if (!g.tgts.length && g.mods.length) h += chip("gchip mod", "tr-tgt", g.mods[0], "Modality · click to show only " + g.mods[0], esc(g.mods[0]));
   if (g.drug) h += '<span class="drug" title="' + esc(g.drug) + '">' + ic("pill") + '<span class="dn">' + esc(g.drug) + "</span></span>";
   return h;
 }
@@ -1531,7 +1531,7 @@ async function loadAll() {
   }));
   // Ticker pages and filing stubs (fetch_data.py drops these too; this cleans older data).
   DATA.news.items = DATA.news.items.filter(n => !QUOTE_NOISE.test(n.t || ""));
-  DATA.topics = (DATA.literature.topics || []).map(t => Object.assign({}, t, { icon: t.icon || TOPIC_ICON_FALLBACK[t.id] || "üìÑ" }));
+  DATA.topics = (DATA.literature.topics || []).map(t => Object.assign({}, t, { icon: t.icon || TOPIC_ICON_FALLBACK[t.id] || "📄" }));
   byId = {};
   DATA.literature.items.forEach(p => { byId[p.id] = p; });
   computeNew();
@@ -1598,7 +1598,7 @@ function weekly(daily, n) {
 function weekLabel(windowStart, endIdx) {
   const t0 = parseD(windowStart); if (t0 === null) return "";
   const end = new Date(t0 + endIdx * DAY), start = new Date(t0 + (endIdx - 6) * DAY);
-  return MON[start.getUTCMonth()] + " " + start.getUTCDate() + " ‚Äì " + MON[end.getUTCMonth()] + " " + end.getUTCDate();
+  return MON[start.getUTCMonth()] + " " + start.getUTCDate() + " – " + MON[end.getUTCMonth()] + " " + end.getUTCDate();
 }
 /* Mini column spark: rounded data-end, square baseline, 2px gaps, hover target taller than the mark. */
 function miniBars(bins, opts) {
@@ -1626,11 +1626,11 @@ function deltaHtml(cur, prev, unit) {
   const p = pct(cur, prev);
   if (p === null) return '<span class="delta">' + esc(unit || "") + "</span>";
   const cls = p > 0 ? "up" : p < 0 ? "down" : "";
-  const arrow = p > 0 ? "‚ñ≤" : p < 0 ? "‚ñº" : "‚Ä¢";
+  const arrow = p > 0 ? "▲" : p < 0 ? "▼" : "•";
   return '<span class="delta" data-tip="' + esc(cur + " in the last 7 days vs " + prev + " in the 7 days before.\nToday is still filling in, so early-day counts run low.") + '"><span class="' + cls + '">' +
          arrow + " " + Math.abs(p) + "%</span> vs last week</span>";
 }
-function topic(id) { return (DATA.topics || []).find(t => t.id === id) || { id: id, name: id, icon: "üìÑ", blurb: "" }; }
+function topic(id) { return (DATA.topics || []).find(t => t.id === id) || { id: id, name: id, icon: "📄", blurb: "" }; }
 function tstat(id) { return ((DATA.literature.stats || {})[id]) || null; }
 function scoreFor(p, tid) {
   if (!p.tp || !p.tp.length) return 0;
@@ -1794,7 +1794,7 @@ function nextRefresh() {
 }
 function weekRange() {
   const e = new Date(), s = new Date(Date.now() - 6 * DAY);
-  return MON[s.getMonth()] + " " + s.getDate() + " ‚Äì " + MON[e.getMonth()] + " " + e.getDate();
+  return MON[s.getMonth()] + " " + s.getDate() + " – " + MON[e.getMonth()] + " " + e.getDate();
 }
 function heroHtml() {
   const st = DATA.status || {};
@@ -1804,14 +1804,14 @@ function heroHtml() {
   const health = loadErrors.length ? "Some data files are missing" : okN + " sources " + (failed ? "working, " + failed + " failing" : "healthy");
   const nr = nextRefresh();
   return '<div class="hero-wrap"><section class="hero">' +
-    '<span class="eyebrow">' + ic("sparkle", ' style="width:14px;height:14px"') + "This week ¬∑ " + esc(weekRange()) + "</span>" +
+    '<span class="eyebrow">' + ic("sparkle", ' style="width:14px;height:14px"') + "This week · " + esc(weekRange()) + "</span>" +
     "<h1>Lab Literature</h1>" +
     '<p class="sub">Literature, clinical trials, companies and deals in gene therapy, synthetic biology and delivery, refreshed twice a day.</p>' +
     (loadErrors.length === Object.keys(FILES).length ? "" : heroStats()) +
     (CONFIG.creator ? '<div class="hero-by">made by <b>' + esc(CONFIG.creator) + "</b></div>" : "") +
     '<div class="hero-meta"><a href="#status" data-tip="' + esc(health + "\nOpen the status page") + '"><span class="live ' + tone + '"></span>Updated ' + esc(relTime(gen)) + "</a>" +
-      (nr ? '<span class="dot">¬∑</span><span>next refresh ' + esc(nr.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })) + "</span>" : "") +
-      (failed || loadErrors.length ? '<span class="dot">¬∑</span><a href="#status">' + esc(loadErrors.length ? "data files missing" : failed + " source" + (failed > 1 ? "s" : "") + " failing") + "</a>" : "") +
+      (nr ? '<span class="dot">·</span><span>next refresh ' + esc(nr.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })) + "</span>" : "") +
+      (failed || loadErrors.length ? '<span class="dot">·</span><a href="#status">' + esc(loadErrors.length ? "data files missing" : failed + " source" + (failed > 1 ? "s" : "") + " failing") + "</a>" : "") +
     "</div></section></div>";
 }
 function heroStats() {
@@ -1823,8 +1823,8 @@ function heroStats() {
   const watchActive = watch.filter(c => c.trials || c.papers || c.deals || c.news).length;
   return '<div class="ss-nums hero-ss">' +
     ssItem(fmtN(s ? s.week : 0), "papers this week", s ? deltaHtml(s.week, s.prev_week) : "", "#literature", ssIcon("book", "ic-lit")) +
-    ssItem(fmtN(trials14), "trials updated ¬∑ 14 days", fmtN(DATA.trials.items.length) + " tracked", "#trials", ssIcon("flask", "ic-tr")) +
-    ssItem(fmtN(deals14.length), "deals ¬∑ 14 days", raised14 ? esc(fmtMoney(raised14)) + " disclosed" : "no amounts disclosed", "#deals", ssIcon("coins", "ic-money")) +
+    ssItem(fmtN(trials14), "trials updated · 14 days", fmtN(DATA.trials.items.length) + " tracked", "#trials", ssIcon("flask", "ic-tr")) +
+    ssItem(fmtN(deals14.length), "deals · 14 days", raised14 ? esc(fmtMoney(raised14)) + " disclosed" : "no amounts disclosed", "#deals", ssIcon("coins", "ic-money")) +
     ssItem(watchActive + "<small>/" + watch.length + "</small>", "watchlist active", fmtN(DATA.companies.items.length) + " companies on radar", "#companies", ssIcon("building", "ic-watch")) +
     "</div>";
 }
@@ -1851,8 +1851,8 @@ function featCard(t) {
   const list = papers.length ? '<ol class="ft-list">' + papers.map((p, i) => {
     const f = famOf(p.j, p.pp), tf = topFam(p), open = ftOpen.has(p.id), lab = p.sk === "tldr" ? "TLDR" : "Key finding";
     return '<li><span class="ft-i">' + (i + 1) + "</span><div>" + A(p.u, esc(p.t), "t", ' data-readid="' + esc(p.id) + '"') +
-      '<div class="m"><span class="jn"' + (tf ? ' style="color:' + tf.ink + '"' : "") + ">" + (tf ? '<i class="fdot" style="background:' + tf.c + '"></i>' : "") + esc(p.j || f.label) + "</span> ¬∑ " +
-        esc(fmtD(p.d)) + (p.oa ? " ¬∑ open access" : "") +
+      '<div class="m"><span class="jn"' + (tf ? ' style="color:' + tf.ink + '"' : "") + ">" + (tf ? '<i class="fdot" style="background:' + tf.c + '"></i>' : "") + esc(p.j || f.label) + "</span> · " +
+        esc(fmtD(p.d)) + (p.oa ? " · open access" : "") +
         (p.s ? '<button class="ft-tog' + (open ? " on" : "") + '" data-act="ft-sum" data-v="' + esc(p.id) + '" aria-expanded="' + open + '">' + lab + ic("down") + "</button>" : "") + "</div>" +
       (p.s && open ? '<p class="f"><em>' + lab + "</em>" + esc(p.s) + "</p>" : "") + "</div></li>";
   }).join("") + "</ol>"
@@ -1891,11 +1891,11 @@ function topJournalCard(p) {
   return '<article class="glass tjc" style="--fam:' + f.c + ";--fam-ink:" + f.ink + ";--fam-tint:" + f.t + '">' +
     '<div class="tjc-j"><i class="fdot" style="background:' + f.c + '"></i><span>' + esc(p.j || f.label) + "</span></div>" +
     A(p.u, esc(p.t), "t", ' data-readid="' + esc(p.id) + '"') +
-    '<div class="tjc-m">' + (t ? '<span class="tpc" style="' + tvars(tid) + '">' + esc(t.name) + "</span>" : "") + "<span>" + esc(fmtD(p.d)) + (p.oa ? " ¬∑ open access" : "") + "</span></div></article>";
+    '<div class="tjc-m">' + (t ? '<span class="tpc" style="' + tvars(tid) + '">' + esc(t.name) + "</span>" : "") + "<span>" + esc(fmtD(p.d)) + (p.oa ? " · open access" : "") + "</span></div></article>";
 }
 function viewHome() {
   if (loadErrors.length === Object.keys(FILES).length) {
-    return heroHtml() + emptyState("üõ†Ô∏è", "No data yet", " The data files have not been generated. Run the ‚ÄúUpdate data and deploy‚Äù workflow once from the Actions tab on GitHub.");
+    return heroHtml() + emptyState("🛠️", "No data yet", " The data files have not been generated. Run the “Update data and deploy” workflow once from the Actions tab on GitHub.");
   }
   const topics = DATA.topics || [];
   const featured = topics.filter(t => t.featured);
@@ -1910,16 +1910,16 @@ function viewHome() {
   h += miniPanel("Trials on the move", "#trials", "All trials", trials.length ? trials.map(t => {
     const g = trialTags(t);
     return '<div class="row"><div style="min-width:0;flex:1">' + A(t.u, esc(t.t), "t") + '<div class="m">' + phChip(t.pn) +
-      '<span class="tsp">' + esc([g.inds[0] !== "Other" ? g.inds[0] : "", t.sp].filter(Boolean).join(" ¬∑ ")) + "</span></div></div></div>";
+      '<span class="tsp">' + esc([g.inds[0] !== "Other" ? g.inds[0] : "", t.sp].filter(Boolean).join(" · ")) + "</span></div></div></div>";
   }).join("") : '<div class="empty">No trials yet.</div>', "ac-tr", "flask");
   h += miniPanel("Deals", "#deals", "All deals", deals.length ? deals.map(n =>
     '<div class="row"><div style="min-width:0;flex:1">' + A(n.u, esc(n.t), "t") + '<div class="m">' + kchip(n.k) +
-    '<span class="tsp">' + esc([n.co, ago(n.d)].filter(Boolean).join(" ¬∑ ")) + "</span></div></div>" +
+    '<span class="tsp">' + esc([n.co, ago(n.d)].filter(Boolean).join(" · ")) + "</span></div></div>" +
     (n.amt ? '<div class="r"><span class="amt-badge" data-tip="' + (isHeadlineValue(n) ? "Headline value, may include milestones" : "Amount raised") + '">' + esc(fmtMoney(n.amt)) + "</span></div>" : "") + "</div>").join("") : '<div class="empty">No deals yet.</div>', "ac-money", "coins");
   h += "</div>";
   const tj = topJournalPicks(4);
   if (tj.list.length) {
-    h += secHead("From the top journals", "Nature, Cell, Science and NEJM ¬∑ Lancet ¬∑ JAMA ¬∑ best matches from the last " + tj.days + " days",
+    h += secHead("From the top journals", "Nature, Cell, Science and NEJM · Lancet · JAMA · best matches from the last " + tj.days + " days",
       '<a class="more-link" href="#literature" data-act="lit-top">All top-journal papers' + ic("arrow") + "</a>");
     h += '<div class="grid g4 tjgrid">' + tj.list.map(topJournalCard).join("") + "</div>";
   }
@@ -1977,16 +1977,16 @@ function paperCard(p, idx) {
   const kws = (p.kw || []).slice(0, 6);
   return '<article class="paper' + (rd ? " read" : "") + (tf ? " tier" : "") + '" style="' + famStyle(f) + (tid !== "all" ? ";" + tvars(tid) : "") + '" data-pid="' + esc(p.id) + '" data-idx="' + idx + '">' +
     '<div class="pc-top">' + (isNewLit(p) ? newMark() : "") + '<span class="fam-lab"><span class="j" title="' + esc(p.j) + '">' + esc(p.j || f.label) + "</span>" +
-      (tf && String(p.j || "").toLowerCase() !== f.label.toLowerCase() ? ' <span style="opacity:.55">‚Ä¢</span> ' + esc(f.label) : "") + "</span>" +
-      (p.rv ? '<span class="tag">¬∑ Review</span>' : "") +
+      (tf && String(p.j || "").toLowerCase() !== f.label.toLowerCase() ? ' <span style="opacity:.55">•</span> ' + esc(f.label) : "") + "</span>" +
+      (p.rv ? '<span class="tag">· Review</span>' : "") +
       (p.oa ? '<span class="tag">' + ic("unlock") + "Open access</span>" : "") +
       '<span class="right">' + ring(sc, "Relevance " + Math.round(sc) + "/100" + (tid !== "all" ? " for " + topic(tid).name : " (best topic: " + topic((p.tp[0] || [])[0]).name + ")")) + "</span>" +
     "</div>" +
     '<h3 class="pc-title">' + A(p.u, terms.length ? highlight(p.t, terms) : esc(p.t), "", ' data-readid="' + esc(p.id) + '"') + "</h3>" +
-    '<div class="pc-meta"><span>' + esc(fmtD(p.d)) + " ¬∑ " + esc(ago(p.d)) + "</span>" +
-      (p.au ? '<span class="sep">¬∑</span><span class="au">' + esc(authorsShort(p.au)) + "</span>" : "") +
-      (p.cc ? '<span class="sep">¬∑</span><span>' + p.cc + " citation" + (p.cc > 1 ? "s" : "") + "</span>" : "") + "</div>" +
-    (p.s ? '<div class="pc-find"><span class="lbl">' + (p.sk === "tldr" ? "TLDR ¬∑ Semantic Scholar" : "Key finding") + "</span>" +
+    '<div class="pc-meta"><span>' + esc(fmtD(p.d)) + " · " + esc(ago(p.d)) + "</span>" +
+      (p.au ? '<span class="sep">·</span><span class="au">' + esc(authorsShort(p.au)) + "</span>" : "") +
+      (p.cc ? '<span class="sep">·</span><span>' + p.cc + " citation" + (p.cc > 1 ? "s" : "") + "</span>" : "") + "</div>" +
+    (p.s ? '<div class="pc-find"><span class="lbl">' + (p.sk === "tldr" ? "TLDR · Semantic Scholar" : "Key finding") + "</span>" +
       (terms.length ? highlight(p.s, terms) : esc(p.s)) + "</div>" : "") +
     (kws.length || topicChips ? '<div class="pc-kw">' + topicChips + (kws.length ? '<span class="lbl">Matched</span>' + kws.map(k => '<span class="kwc">' + esc(k) + "</span>").join("") : "") + "</div>" : "") +
     (open ? absBlock(p, terms) : "") +
@@ -2019,8 +2019,8 @@ function litBanner(t, hasShown, capNote) {
   const cnt = fn => pool.filter(fn).length;
   const bins = st ? weekly(st.daily, 8) : [];
   const stats = [
-    [fmtN(pool.length), "top-ranked ¬∑ last " + lit.days + " days", ""],
-    [st ? fmtN(st.week) : "‚Äì", "matched this week", st ? deltaHtml(st.week, st.prev_week) : ""],
+    [fmtN(pool.length), "top-ranked · last " + lit.days + " days", ""],
+    [st ? fmtN(st.week) : "–", "matched this week", st ? deltaHtml(st.week, st.prev_week) : ""],
     [fmtN(cnt(p => p.tj)), "in top journals", ""],
     [fmtN(cnt(p => p.oa)), "open access", ""],
     [fmtN(cnt(p => p.pp)), "preprints", ""]
@@ -2037,10 +2037,10 @@ function litBanner(t, hasShown, capNote) {
       esc(jc[j] + " papers in this window\n" + (lit.journal === j ? "Click again to show all journals" : "Click to show only this journal")) + '">' + esc(j) + "<b>" + jc[j] + "</b></button>";
   }).join("") + famLegend() + "</div>" : "";
   return '<section class="lit-banner" style="' + tvars(tid) + '">' +
-    '<div class="lb-top">' + (t ? topicTile(t, "lg") : '<span class="ttile lg" aria-hidden="true">üìö</span>') +
+    '<div class="lb-top">' + (t ? topicTile(t, "lg") : '<span class="ttile lg" aria-hidden="true">📚</span>') +
       '<div class="lb-t"><h1>' + esc(t ? t.name : "Literature") + "</h1><p>" + esc(blurb) + "</p></div>" + acts + "</div>" +
     '<div class="lb-row"><div class="lb-stats">' + stats.map(x => '<div class="lbs"><b>' + x[0] + "</b><span>" + esc(x[1]) + "</span>" + (x[2] ? "<small>" + x[2] + "</small>" : "") + "</div>").join("") + "</div>" +
-      (bins.length ? '<div class="lb-spark">' + miniBars(bins, { w: 150, h: 38, aria: (t ? t.name : "All topics") + " papers per week" }) + "<span>papers per week ¬∑ last 8 weeks</span></div>" : "") + "</div>" +
+      (bins.length ? '<div class="lb-spark">' + miniBars(bins, { w: 150, h: 38, aria: (t ? t.name : "All topics") + " papers per week" }) + "<span>papers per week · last 8 weeks</span></div>" : "") + "</div>" +
     journals + "</section>";
 }
 function viewLit() {
@@ -2052,7 +2052,7 @@ function viewLit() {
   const titem = (id, icon, name, featured) => {
     const n = newCnt(id);
     return '<button class="titem' + (lit.topic === id ? " on" : "") + '" style="' + tvars(id) + '" data-act="topic" data-v="' + esc(id) + '" aria-pressed="' + (lit.topic === id) + '">' +
-      '<span class="e">' + esc(icon) + '</span><span class="nm">' + esc(name) + "</span>" + (featured ? '<span class="star" aria-label="featured">‚òÖ</span>' : "") +
+      '<span class="e">' + esc(icon) + '</span><span class="nm">' + esc(name) + "</span>" + (featured ? '<span class="star" aria-label="featured">★</span>' : "") +
       (n ? '<span class="nw" data-tip="' + n + ' new since your last visit">' + n + "</span>" : "") + '<span class="ct">' + cnt(id) + "</span></button>";
   };
   const nNewHere = newCnt(lit.topic);
@@ -2069,8 +2069,8 @@ function viewLit() {
   const side = '<aside class="glass-blur side' + (litFiltersOpen ? " open" : "") + '">' +
     '<div class="side-head"><h4>Topics</h4><button class="linkbtn filt-toggle" data-act="lit-filters" aria-expanded="' + litFiltersOpen + '">' +
       ic("down", ' style="width:13px;height:13px;margin-right:3px' + (litFiltersOpen ? ";transform:rotate(180deg)" : "") + '"') +
-      "Filters ¬∑ " + lit.days + "d" + (nAct ? " ¬∑ " + nAct + " on" : "") + "</button></div>" +
-    '<div class="tlist">' + titem("all", "üìö", "All topics", false) +
+      "Filters · " + lit.days + "d" + (nAct ? " · " + nAct + " on" : "") + "</button></div>" +
+    '<div class="tlist">' + titem("all", "📚", "All topics", false) +
       topics.map(t => titem(t.id, t.icon, t.name, t.featured)).join("") + "</div>" +
     '<div class="fgroups">' +
     '<div class="fgroup"><span class="lab">Lookback</span>' + seg("days", [[3, "3d"], [7, "7d"], [14, "14d"], [30, "30d"], [60, "60d"]]) + "</div>" +
@@ -2101,20 +2101,20 @@ function viewLit() {
 
   const toolbar = '<div class="toolbar"><div class="search">' + ic("x", ' style="display:none"') +
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>' +
-    '<input id="litQ" type="search" data-input="lit-q" placeholder="Search titles, abstracts, authors, journals‚Ä¶" value="' + esc(lit.q) + '" aria-label="Search literature"><kbd>/</kbd></div>' +
+    '<input id="litQ" type="search" data-input="lit-q" placeholder="Search titles, abstracts, authors, journals…" value="' + esc(lit.q) + '" aria-label="Search literature"><kbd>/</kbd></div>' +
     '<select class="sel" id="litSort" data-change="lit-sort" aria-label="Sort">' +
       [["rel", "Most relevant"], ["new", "Newest first"], ["cites", "Most cited"]].map(o => '<option value="' + o[0] + '"' + (lit.sort === o[0] ? " selected" : "") + ">" + o[1] + "</option>").join("") +
     "</select></div>";
 
   const resline = '<div class="resline"><span><b>' + fmtN(list.length) + "</b> paper" + (list.length === 1 ? "" : "s") + (lit.newOnly ? " new since your last visit" : " in the last " + lit.days + " days") +
-    (terms ? " matching ‚Äú" + esc(terms) + "‚Äù" : "") + "</span>" +
+    (terms ? " matching “" + esc(terms) + "”" : "") + "</span>" +
     active.map(a => '<button class="fchip" data-act="lit-clear" data-key="' + esc(a[0]) + '">' + esc(a[1]) + ic("x") + "</button>").join("") +
     (active.length ? '<button class="linkbtn" data-act="lit-reset">Reset filters</button>' : "") +
     (nNewHere && !lit.newOnly ? '<button class="newbtn" data-act="lit-tog" data-key="newOnly">' + newMark() + "Show only the " + nNewHere + " new</button>" : "") + "</div>";
 
   const body = slice.length ? slice.map((p, i) => paperCard(p, i)).join("") +
-    (list.length > lit.shown ? '<button class="loadmore" data-act="more" data-key="lit">Show ' + Math.min(30, list.length - lit.shown) + " more ¬∑ " + (list.length - lit.shown) + " remaining</button>" : "")
-    : emptyState("üîç", "No papers match", " Try a longer lookback, another topic, or clear a filter.", active.length || terms ? '<button class="btn" data-act="lit-reset">Reset filters</button>' : "");
+    (list.length > lit.shown ? '<button class="loadmore" data-act="more" data-key="lit">Show ' + Math.min(30, list.length - lit.shown) + " more · " + (list.length - lit.shown) + " remaining</button>" : "")
+    : emptyState("🔍", "No papers match", " Try a longer lookback, another topic, or clear a filter.", active.length || terms ? '<button class="btn" data-act="lit-reset">Reset filters</button>' : "");
 
   return head + '<div class="lit">' + side + "<section>" + toolbar + resline + body + "</section></div>";
 }
@@ -2153,7 +2153,7 @@ function trialRow(t, opts) {
   const meta = ["<b>" + esc(t.sp || "Unknown sponsor") + "</b>"];
   if (t.n) meta.push(fmtN(t.n) + " enrolled");
   meta.push("updated " + esc(ago(t.up)));
-  if (t.w && showWatch) meta.push('<span class="watch">‚òÖ ' + esc(t.w) + "</span>");
+  if (t.w && showWatch) meta.push('<span class="watch">★ ' + esc(t.w) + "</span>");
   let detail = "";
   if (open) {
     const today = new Date().toISOString().slice(0, 10);
@@ -2165,12 +2165,12 @@ function trialRow(t, opts) {
     if (cond.length) facts.push(["Conditions", esc(cond.join(", "))]);
     if ((t.cm || []).length) facts.push(["MeSH terms", esc(t.cm.join(", "))]);
     if ((t.iv || []).length) facts.push(["Interventions", esc(t.iv.map((x, i) => x + ((t.ivt || [])[i] ? " (" + t.ivt[i].replace(/_/g, " ").toLowerCase() + ")" : "")).join(", "))]);
-    facts.push(["Sponsor", esc(t.sp || "Unknown") + (t.spc === "INDUSTRY" ? " ¬∑ industry" : "")]);
+    facts.push(["Sponsor", esc(t.sp || "Unknown") + (t.spc === "INDUSTRY" ? " · industry" : "")]);
     if (t.n) facts.push(["Enrolment", fmtN(t.n) + " participants"]);
     if (t.sd) facts.push([t.sd.slice(0, 10) > today ? "Starts" : "Started", esc(fmtMonth(t.sd))]);
     facts.push(["Last update", esc(fmtD(t.up))]);
     if ((t.co || []).length) facts.push(["Countries", esc(t.co.join(", "))]);
-    facts.push(["Registry", A(t.u, esc(t.nct) + " ‚Üó")]);
+    facts.push(["Registry", A(t.u, esc(t.nct) + " ↗")]);
     detail = '<div class="tr-detail">' + (t.sum ? "<p>" + esc(t.sum) + "</p>" : "") + '<dl class="facts2">' +
       facts.map(f => "<div><dt>" + f[0] + "</dt><dd>" + f[1] + "</dd></div>").join("") + "</dl></div>";
   }
@@ -2178,7 +2178,7 @@ function trialRow(t, opts) {
   return '<div class="trial' + (open ? " open" : "") + '" data-nct="' + esc(t.nct) + '">' +
     '<div class="tr-ph' + (t.pn ? "" : " np") + '">' + phChip(t.pn) + pipeMini(t.pn) + "</div>" +
     '<div class="tr-bd"><h3>' + (NEW.trials.has(t.nct) ? newMark() : "") + A(t.u, esc(t.t)) + "</h3>" + (chips ? '<div class="tr-tags">' + chips + "</div>" : "") +
-      '<div class="tr-m">' + meta.join('<span class="sep"> ¬∑ </span>') + "</div></div>" +
+      '<div class="tr-m">' + meta.join('<span class="sep"> · </span>') + "</div></div>" +
     '<div class="tr-st">' + stDot(t.st) + "</div>" +
     '<div class="tr-act">' + saveBtn("trial", t.nct, { t: t.t, u: t.u, sp: t.sp, d: t.up }, false).replace('class="act', 'class="act icon') +
       '<button class="act icon exp" data-act="tr-exp" data-v="' + esc(t.nct) + '" aria-expanded="' + open + '" aria-label="' + (open ? "Hide details" : "Show details") + '">' + ic("down") + "</button></div>" +
@@ -2233,7 +2233,7 @@ function viewTrials() {
   const recruiting = list.filter(t => /^recruiting|^enrolling/i.test(t.st || "")).length;
   const industry = list.filter(t => t.spc === "INDUSTRY").length;
 
-  const tabs = [["all", "All"], ["watch", "‚òÖ Watchlist"]].concat((DATA.topics || []).map(t => [t.id, t.name.replace("Solid-tumor ", "")]));
+  const tabs = [["all", "All"], ["watch", "★ Watchlist"]].concat((DATA.topics || []).map(t => [t.id, t.name.replace("Solid-tumor ", "")]));
   const tabsHtml = '<div class="tabs" role="tablist" aria-label="Topic">' + tabs.map(o => {
     const on = trialsS.topic === o[0];
     return '<button class="tab' + (on ? " on" : "") + '" role="tab" aria-selected="' + on + '" data-act="tr-set" data-key="topic" data-v="' + esc(o[0]) + '">' +
@@ -2243,7 +2243,7 @@ function viewTrials() {
     IND_AREAS.map(a => [a, byCount(indC).filter(k => areaOf(k) === a).map(k => [k, k, indC[k]])]), trialsS.ind);
   const tgtSel = groupedSelect("trTgt", "tr-tgt-sel", "Target or modality", "Any target or modality",
     [["Targets", byCount(tgtC).map(k => [k, k, tgtC[k]])], ["Modalities", byCount(modC).map(k => [k, k, modC[k]])]], trialsS.tgt);
-  const toolbar = '<div class="toolbar">' + searchBox("trQ", "tr-q", "Search drug, target, sponsor, NCT‚Ä¶", trialsS.q, "Search trials") + indSel + tgtSel +
+  const toolbar = '<div class="toolbar">' + searchBox("trQ", "tr-q", "Search drug, target, sponsor, NCT…", trialsS.q, "Search trials") + indSel + tgtSel +
     selectBox("trStatus", "tr-status", "Status", TR_STATUS, trialsS.status).replace('class="sel"', 'class="sel' + (trialsS.status !== "all" ? " on" : "") + '"') +
     selectBox("trSort", "tr-sort", "Sort", [["up", "Recently updated"], ["phase", "Most advanced"], ["n", "Largest enrolment"]], trialsS.sort) +
     '<button class="tog' + (trialsS.industry ? " on" : "") + '" style="width:auto;gap:10px" data-act="tr-tog" role="switch" aria-checked="' + trialsS.industry +
@@ -2281,13 +2281,13 @@ function viewTrials() {
   if (sel) act.push(["phase", selName]);
   if (trialsS.status !== "all") act.push(["status", (TR_STATUS.find(o => o[0] === trialsS.status) || [])[1] || ""]);
   if (trialsS.industry) act.push(["industry", "Industry only"]);
-  const resline = '<div class="resline"><span><b>' + fmtN(list.length) + "</b> trial" + (list.length === 1 ? "" : "s") + (q ? " matching ‚Äú" + esc(trialsS.q.trim()) + "‚Äù" : "") + "</span>" +
+  const resline = '<div class="resline"><span><b>' + fmtN(list.length) + "</b> trial" + (list.length === 1 ? "" : "s") + (q ? " matching “" + esc(trialsS.q.trim()) + "”" : "") + "</span>" +
     act.map(a => '<button class="fchip" data-act="tr-clear" data-key="' + a[0] + '" aria-label="' + esc("Remove filter: " + a[1]) + '">' + esc(a[1]) + ic("x") + "</button>").join("") +
     (act.length > 1 ? '<button class="linkbtn" data-act="tr-reset">Clear all</button>' : "") + "</div>";
 
   const rows = slice.length ? '<div class="glass tlist2">' + slice.map(trialRow).join("") + "</div>" +
-    (list.length > trialsS.shown ? '<button class="loadmore" style="margin-top:16px" data-act="more" data-key="trials">Show more ¬∑ ' + (list.length - trialsS.shown) + " remaining</button>" : "")
-    : emptyState("üß™", "No trials match", " Loosen a filter or try another topic.", act.length ? '<button class="btn" data-act="tr-reset">Clear filters</button>' : "");
+    (list.length > trialsS.shown ? '<button class="loadmore" style="margin-top:16px" data-act="more" data-key="trials">Show more · ' + (list.length - trialsS.shown) + " remaining</button>" : "")
+    : emptyState("🧪", "No trials match", " Loosen a filter or try another topic.", act.length ? '<button class="btn" data-act="tr-reset">Clear filters</button>' : "");
 
   return '<div class="ph"><div><h1>Clinical trials</h1><p>' + fmtN(all.length) + " ClinicalTrials.gov studies in your modalities, updated in the last " +
     (DATA.trials.days || 365) + " days. Indication, target and drug are read from each registry entry; click a chip to filter, or a row for details.</p></div></div>" +
@@ -2354,16 +2354,16 @@ function coPrograms(c) {
   return (c._pg = Array.from(by.values()).sort((a, b) => b.pn - a.pn || b.up.localeCompare(a.up)));
 }
 function fitOf(c) { return Math.round(Math.min(100, (c.score || 0) / 2.5)); }
-const fitTip = c => "Radar score " + Math.round(c.score || 0) + ": modality fit √ó signal strength, scaled to 100";
+const fitTip = c => "Radar score " + Math.round(c.score || 0) + ": modality fit × signal strength, scaled to 100";
 function progChips(p) {
   return (p.inds[0] ? '<span class="ichip">' + esc(p.inds[0]) + "</span>" : "") +
     (p.tgts[0] ? '<span class="gchip">' + esc(p.tgts[0]) + "</span>" : p.mods[0] ? '<span class="gchip mod">' + esc(p.mods[0]) + "</span>" : "");
 }
 function coRow(c) {
-  const dash = '<span class="dash">‚Äì</span>';
+  const dash = '<span class="dash">–</span>';
   const num = v => v ? fmtN(v) : dash;
   const lp = coPrograms(c)[0];
-  const mob = [lp ? phShort(lp.pn) : c.maxph ? phShort(c.maxph) : "", sigParts(c, false).join(" ¬∑ ")].filter(Boolean).join(" ¬∑ ") || "Quiet in this window";
+  const mob = [lp ? phShort(lp.pn) : c.maxph ? phShort(c.maxph) : "", sigParts(c, false).join(" · ")].filter(Boolean).join(" · ") || "Quiet in this window";
   const lead = lp ? phChip(lp.pn) + '<span class="lp-t" title="' + esc(lp.name) + '">' + esc(lp.inds[0] || lp.name) + "</span>" : c.maxph ? phChip(c.maxph) : dash;
   return '<a class="ct-r" href="' + esc(coHref(c)) + '">' +
     '<span class="ct-name"><span class="logo xs" style="background:' + tint(c.name) + '">' + esc(initials(c.name)) + "</span><span><b>" + esc(c.name) + "</b>" +
@@ -2386,7 +2386,7 @@ function activityChart(pool) {
   const rows = pool.map(c => ({ c: c, tr: c.trials || 0, pa: c.papers || 0, nw: (c.news || 0) + (c.deals || 0) }))
     .filter(r => r.tr + r.pa + r.nw > 0)
     .sort((a, b) => (b.tr + b.pa + b.nw) - (a.tr + a.pa + a.nw) || (b.c.score || 0) - (a.c.score || 0)).slice(0, 8);
-  const head = '<div class="glass chart-card act-card"><h3>Most signals</h3><div class="cap">Trials, papers and news per company in the current windows ¬∑ click a name to open it</div>';
+  const head = '<div class="glass chart-card act-card"><h3>Most signals</h3><div class="cap">Trials, papers and news per company in the current windows · click a name to open it</div>';
   if (!rows.length) return head + '<div class="empty" style="padding:30px">No signals in this set.</div></div>';
   const max = Math.max(...rows.map(r => r.tr + r.pa + r.nw));
   const seg = (cls, n, r, w) => n ? '<i class="' + cls + '" style="flex-grow:' + n + '" data-tip="' + esc(r.c.name + "\n" + n + " " + w) + '"></i>' : "";
@@ -2403,9 +2403,9 @@ function furthestPanel(pool) {
   return '<div class="glass chart-card"><h3>Furthest along</h3><div class="cap">Most advanced registered trial per company, with its lead program</div>' +
     (rows.length ? '<div class="flist">' + rows.map(c => {
       const lp = coPrograms(c)[0];
-      const sub = lp ? [lp.drug, lp.inds[0]].filter(Boolean).join(" ¬∑ ") : modGroups(c).slice(0, 2).map(g => g[1]).join(" ¬∑ ");
+      const sub = lp ? [lp.drug, lp.inds[0]].filter(Boolean).join(" · ") : modGroups(c).slice(0, 2).map(g => g[1]).join(" · ");
       return '<a class="fl" href="' + esc(coHref(c)) + '"><span class="logo xs" style="background:' + tint(c.name) + '">' + esc(initials(c.name)) + '</span><span class="bd"><b>' +
-        esc(c.name) + "</b><small>" + esc(sub || "‚Äì") + "</small></span>" + phChip(c.maxph) + "</a>";
+        esc(c.name) + "</b><small>" + esc(sub || "–") + "</small></span>" + phChip(c.maxph) + "</a>";
     }).join("") + "</div>" : '<div class="empty" style="padding:30px">No phased trials in this set.</div>') + "</div>";
 }
 /* Modality filter as one row of chips; counts ignore the modality filter itself. */
@@ -2417,22 +2417,22 @@ function modFilter(pool) {
       (x[3] != null ? ' style="' + cvars(TOPIC_PAL[x[3]]) + '"' : "") + (x[2] || on ? "" : " disabled") + ">" + (x[3] != null ? "<i></i>" : "") + esc(x[1]) + "<b>" + x[2] + "</b></button>";
   }).join("") + "</div>";
 }
-function modText(c, max) { return modGroups(c).sort((a, b) => (a[0] === "gene") - (b[0] === "gene")).slice(0, max || 3).map(g => g[1]).join(" ¬∑ "); }
+function modText(c, max) { return modGroups(c).sort((a, b) => (a[0] === "gene") - (b[0] === "gene")).slice(0, max || 3).map(g => g[1]).join(" · "); }
 /* Watchlist as an aligned table: one line per company, most recent signal first. */
 function watchBoard(list) {
-  const dash = '<span class="dash">‚Äì</span>';
+  const dash = '<span class="dash">–</span>';
   const num = v => v ? fmtN(v) : dash;
   const rows = list.slice().sort((a, b) => (b.last || "").localeCompare(a.last || ""));
   return '<div class="glass wboard"><div class="wb-r wb-h"><span>Company</span><span>Lead program</span><span>Latest news</span><span class="num">Trials</span><span class="num">Papers</span>' +
     '<span class="num">News</span><span class="num">Last signal</span></div>' + rows.map(c => {
       const lp = coPrograms(c)[0], nw = coNews(c)[0];
-      const sub = lp ? [lp.inds[0], lp.tgts[0] || lp.mods[0]].filter(Boolean).join(" ¬∑ ") : "";
+      const sub = lp ? [lp.inds[0], lp.tgts[0] || lp.mods[0]].filter(Boolean).join(" · ") : "";
       return '<a class="wb-r" href="' + esc(coHref(c)) + '">' +
         '<span class="wb-co"><span class="logo xs" style="background:' + tint(c.name) + '" aria-hidden="true">' + esc(initials(c.name)) + "</span><span><b>" + esc(c.name) + "</b><small>" +
           esc(modText(c, 2) || "No modality keywords") + "</small></span></span>" +
         '<span class="wb-lead">' + (lp ? phChip(lp.pn) + '<span><b title="' + esc(lp.name) + '">' + esc(lp.name) + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span>"
           : '<span class="quiet">No trials in the window</span>') + "</span>" +
-        '<span class="wb-news">' + (nw ? '<span class="t">' + esc(nw.t) + "</span><small>" + esc(nw.src) + " ¬∑ " + esc(ago(nw.d)) + "</small>" : '<span class="quiet">No news in 60 days</span>') + "</span>" +
+        '<span class="wb-news">' + (nw ? '<span class="t">' + esc(nw.t) + "</span><small>" + esc(nw.src) + " · " + esc(ago(nw.d)) + "</small>" : '<span class="quiet">No news in 60 days</span>') + "</span>" +
         '<span class="num">' + num(c.trials) + '</span><span class="num">' + num(c.papers) + '</span><span class="num">' + num((c.news || 0) + (c.deals || 0)) + "</span>" +
         '<span class="num wb-last">' + (c.last ? esc(ago(c.last)) : dash) + "</span></a>";
     }).join("") + "</div>";
@@ -2454,14 +2454,14 @@ function viewCompanies(arg) {
     hcol("papers", "Papers", "num c-pa") + hcol("news", "News", "num c-nw") + hcol("money", "Top deal", "num c-amt") + hcol("recent", "Latest", "num c-last") + "</div>";
 
   let h = '<div class="ph"><div><h1>Company radar</h1><p>' + fmtN(all.length) + " companies found through trial sponsors, paper affiliations and deal news, ranked by fit with your modalities. Open one for its pipeline, trials and news.</p></div></div>";
-  h += '<div class="toolbar">' + searchBox("coQ", "co-q", "Search companies or modalities‚Ä¶", coS.q, "Search companies") + "</div>" + modFilter(searched);
-  if (pinned.length) h += secHead("Watchlist", pinned.length + " compan" + (pinned.length === 1 ? "y" : "ies") + " you follow ¬∑ most recent signal first", "") + watchBoard(pinned);
+  h += '<div class="toolbar">' + searchBox("coQ", "co-q", "Search companies or modalities…", coS.q, "Search companies") + "</div>" + modFilter(searched);
+  if (pinned.length) h += secHead("Watchlist", pinned.length + " compan" + (pinned.length === 1 ? "y" : "ies") + " you follow · most recent signal first", "") + watchBoard(pinned);
   if (shown.length) h += secHead("Landscape", "who is most active, and who is furthest along" + (grp ? " in " + grp[1] : ""), "") +
     '<div class="grid g2">' + activityChart(shown) + furthestPanel(shown) + "</div>";
-  h += secHead("All companies", rest.length + " compan" + (rest.length === 1 ? "y" : "ies") + (grp ? " in " + grp[1] : "") + " ¬∑ click a column to sort", "");
+  h += secHead("All companies", rest.length + " compan" + (rest.length === 1 ? "y" : "ies") + (grp ? " in " + grp[1] : "") + " · click a column to sort", "");
   h += slice.length ? '<div class="glass ctable">' + head + slice.map(coRow).join("") + "</div>" +
-    (rest.length > coS.shown ? '<button class="loadmore" style="margin-top:16px" data-act="more" data-key="co">Show more ¬∑ ' + (rest.length - coS.shown) + " remaining</button>" : "")
-    : emptyState("üì°", "No companies match", " Try another modality or clear the search.");
+    (rest.length > coS.shown ? '<button class="loadmore" style="margin-top:16px" data-act="more" data-key="co">Show more · ' + (rest.length - coS.shown) + " remaining</button>" : "")
+    : emptyState("📡", "No companies match", " Try another modality or clear the search.");
   return h;
 }
 /* One company: everything the radar knows about it, on one page. */
@@ -2470,7 +2470,7 @@ function evRows(list, emptyMsg) {
   return '<div class="glass panel">' + list.map(e => {
     const p = e.k === "papers" ? DATA.literature.items.find(x => x.u === e.u) : null;
     return '<div class="row"><div style="min-width:0;flex:1">' + A(e.u, esc(e.t), "t", p ? ' data-readid="' + esc(p.id) + '"' : "") +
-      (p ? '<div class="m">' + esc(p.j || "") + " ¬∑ " + esc(fmtD(p.d)) + "</div>" : "") + "</div></div>";
+      (p ? '<div class="m">' + esc(p.j || "") + " · " + esc(fmtD(p.d)) + "</div>" : "") + "</div></div>";
   }).join("") + "</div>";
 }
 /* Classic pipeline chart: one bar per program, from the start of Phase 1 to its furthest phase. */
@@ -2481,14 +2481,14 @@ function pipelineChart(progs) {
       const w = p.pn ? Math.min(100, p.pn / 4 * 100) : 4;
       return '<div class="pl-r"><span class="pl-name"><b title="' + esc(p.name) + '">' + esc(p.name) + "</b>" + (progChips(p) ? "<small>" + progChips(p) + "</small>" : "") + "</span>" +
         '<span class="pl-track"><span class="pl-bar t' + phTier(p.pn) + '" style="width:' + w + '%" data-tip="' +
-        esc(p.name + "\n" + phaseName(p.pn) + " ¬∑ " + p.n + " trial" + (p.n > 1 ? "s" : "") + (p.inds.length ? "\n" + p.inds.join(", ") : "")) + '"></span></span>' +
+        esc(p.name + "\n" + phaseName(p.pn) + " · " + p.n + " trial" + (p.n > 1 ? "s" : "") + (p.inds.length ? "\n" + p.inds.join(", ") : "")) + '"></span></span>' +
         '<span class="pl-n">' + p.n + "</span></div>";
     }).join("") + "</div>";
 }
 function viewCompany(name) {
   const back = '<a class="back" href="#companies">' + ic("arrow") + "Company radar</a>";
   const c = DATA.companies.items.find(x => x.name === name);
-  if (!c) return back + emptyState("üîé", "Company not found", " It may have dropped off the radar at the last refresh.");
+  if (!c) return back + emptyState("🔎", "Company not found", " It may have dropped off the radar at the last refresh.");
   const trials = coTrials(c);
   const news = coNews(c);
   const progs = coPrograms(c);
@@ -2496,7 +2496,7 @@ function viewCompany(name) {
   const ctgov = "https://clinicaltrials.gov/search?lead=" + encodeURIComponent(c.name);
   const gnews = "https://news.google.com/search?q=" + encodeURIComponent('"' + c.name + '"');
   let h = back + '<section class="glass cd-head" style="--cg:' + tint(c.name) + '"><div class="cd-top"><span class="logo" style="background:' + tint(c.name) + '">' + esc(initials(c.name)) + "</span>" +
-    "<div><h1>" + esc(c.name) + '</h1><div class="sub">' + (c.pin ? '<span class="watch">‚òÖ Watchlist</span> ¬∑ ' : "") +
+    "<div><h1>" + esc(c.name) + '</h1><div class="sub">' + (c.pin ? '<span class="watch">★ Watchlist</span> · ' : "") +
       (c.last ? "Last signal " + esc(ago(c.last)) : "No dated signal yet") + "</div>" + (modGroups(c).length ? '<div class="cd-mods">' + modChips(c, 8) + "</div>" : "") + "</div>" +
     '<div class="cd-acts">' + saveBtn("company", c.name, { t: c.name, u: gnews }) + A(ctgov, ic("ext") + "<span>ClinicalTrials.gov</span>", "act") +
       A(gnews, ic("ext") + "<span>Google News</span>", "act") + "</div></div>" +
@@ -2540,7 +2540,7 @@ function monthChart(hist) {
     const v = x.usd_m || 0, bh = v ? Math.max(3, ph * v / top) : 0;
     const cx = L + i * slot + slot / 2, bx = cx - bw / 2, y = T + ph - bh, r = Math.min(4, bh);
     const [yy, mm] = (x.m || "").split("-"); const mi = (+mm || 1) - 1;
-    const lab = MON[mi] + (mi === 0 || i === 0 ? " ‚Äô" + (yy || "").slice(2) : "");
+    const lab = MON[mi] + (mi === 0 || i === 0 ? " ’" + (yy || "").slice(2) : "");
     s += '<g class="col" data-tip="' + esc(MON[mi] + " " + yy + "\n" + (v ? fmtMoney(v) : "$0") + " disclosed across " + (x.n || 0) + " round" + (x.n === 1 ? "" : "s")) + '">' +
       '<rect class="hit" x="' + (L + i * slot) + '" y="' + T + '" width="' + slot + '" height="' + (ph + B) + '"/>' +
       (bh ? '<path class="bar' + (i === n - 1 ? "" : "") + '" d="M' + bx + "," + (T + ph) + "V" + (y + r) + "Q" + bx + "," + y + " " + (bx + r) + "," + y + "H" + (bx + bw - r) +
@@ -2570,12 +2570,12 @@ function newsRow(n, opts) {
   if (n.rd) meta.push('<span class="rd">' + esc(n.rd) + "</span>");
   const sameCo = n.co && n.w && coKey(n.co) === coKey(n.w);
   if (n.co && !(sameCo && showWatch)) meta.push('<span class="co">' + esc(n.co) + "</span>");
-  if (n.w && showWatch) meta.push('<span class="watch">‚òÖ ' + esc(n.w) + "</span>");
+  if (n.w && showWatch) meta.push('<span class="watch">★ ' + esc(n.w) + "</span>");
   if (n.rt && !n.k) meta.push("<span>" + esc(topic(n.rt).name) + "</span>");
-  meta.push("<span>" + esc(n.src) + " ¬∑ " + esc(fmtD(n.d)) + (n._also ? " ¬∑ +" + n._also + " more source" + (n._also > 1 ? "s" : "") : "") + "</span>");
+  meta.push("<span>" + esc(n.src) + " · " + esc(fmtD(n.d)) + (n._also ? " · +" + n._also + " more source" + (n._also > 1 ? "s" : "") : "") + "</span>");
   return '<div class="ncard' + (n.k ? " has-k dtype-" + esc(n.k.replace("&", "")) : "") + '">' + newsTile(n) + '<div class="bd">' + (NEW.news.has(nid) ? newMark() : "") +
     A(n.u, esc(n.t), "t") + (n.sum ? '<div class="s">' + esc(n.sum) + "</div>" : "") +
-    '<div class="m">' + meta.join('<span class="sep">¬∑</span>') + saveBtn("news", nid, { t: n.t, u: n.u, src: n.src, d: n.d }, false) + "</div></div>" +
+    '<div class="m">' + meta.join('<span class="sep">·</span>') + saveBtn("news", nid, { t: n.t, u: n.u, src: n.src, d: n.d }, false) + "</div></div>" +
     (n.amt ? '<div class="amt-big"><span>' + esc(fmtMoney(n.amt)) + "</span><small>" + (isHeadlineValue(n) ? "headline value" : "raised") + "</small></div>" : "") + "</div>";
 }
 const WDAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -2585,7 +2585,7 @@ function dayLabel(iso) {
   const n = daysAgo(iso);
   if (n <= 0) return "Today";
   if (n === 1) return "Yesterday";
-  if (n < 7) return WDAY[new Date(t).getUTCDay()] + " ¬∑ " + fmtD(iso);
+  if (n < 7) return WDAY[new Date(t).getUTCDay()] + " · " + fmtD(iso);
   const mon = new Date(t - ((new Date(t).getUTCDay() + 6) % 7) * DAY);
   return "Week of " + MON[mon.getUTCMonth()] + " " + mon.getUTCDate();
 }
@@ -2601,7 +2601,7 @@ function spotCard(n) {
   return '<article class="glass spot dtype-' + esc(n.k.replace("&", "")) + '"><div class="sp-top">' + kchip(n.k) + (n.rd ? '<span class="rd">' + esc(n.rd) + "</span>" : "") + "</div>" +
     '<div class="sp-amt">' + esc(fmtMoney(n.amt)) + "</div>" + (isHeadlineValue(n) ? '<div class="sp-note">headline value, may include milestones</div>' : "") +
     (n.co ? '<div class="sp-co"><span class="logo xs" style="background:' + tint(n.co) + '" aria-hidden="true">' + esc(initials(n.co)) + "</span><b>" + esc(n.co) + "</b></div>" : "") +
-    A(n.u, esc(n.t), "t") + '<div class="m">' + esc(n.src) + " ¬∑ " + esc(fmtD(n.d)) + (n._also ? " ¬∑ +" + n._also + " more source" + (n._also > 1 ? "s" : "") : "") + "</div></article>";
+    A(n.u, esc(n.t), "t") + '<div class="m">' + esc(n.src) + " · " + esc(fmtD(n.d)) + (n._also ? " · +" + n._also + " more source" + (n._also > 1 ? "s" : "") : "") + "</div></article>";
 }
 /* One window for the whole page: stats, biggest moves, largest rounds and the stories. */
 function winSeg(label) {
@@ -2616,10 +2616,10 @@ function dLine(n, o) {
   if (o.kind && n.k) meta.push(kchip(n.k));
   if (o.co && n.co) meta.push('<span class="co">' + esc(n.co) + "</span>");
   if (o.kind && n.rd) meta.push('<span class="co">' + esc(n.rd) + "</span>");
-  meta.push("<span>" + esc(n.src) + " ¬∑ " + esc(fmtD(n.d)) + (n._also ? " ¬∑ +" + n._also + " more" : "") + "</span>");
+  meta.push("<span>" + esc(n.src) + " · " + esc(fmtD(n.d)) + (n._also ? " · +" + n._also + " more" : "") + "</span>");
   if (NEW.news.has(nid)) meta.unshift('<span class="dl-new">New</span>');
   return '<div class="dl"><div class="dl-b">' + A(n.u, esc(n.t), "t") +
-    '<div class="m">' + meta.join('<span class="sep">¬∑</span>') + "</div></div>" +
+    '<div class="m">' + meta.join('<span class="sep">·</span>') + "</div></div>" +
     (o.amt && n.amt ? '<span class="amt-badge" data-tip="' + (isHeadlineValue(n) ? "Headline value, may include milestones" : "Amount raised") + '">' + esc(fmtMoney(n.amt)) + "</span>" : "") + "</div>";
 }
 function dLane(cls, icon, title, n, note, body, foot) {
@@ -2683,38 +2683,38 @@ function viewNews() {
   let h = '<div class="ph"><div><h1>Deals &amp; news</h1><p>Trade press and Google News. Company, deal type, round and amount are read from headlines, so totals are a floor, not a market total.</p></div>' +
     '<div class="ph-win"><span>Showing the</span>' + winSeg("Time window for this page") + "</div></div>";
   h += '<div class="glass sumstrip"><div class="ss-nums">' +
-    ssItem(esc(fmtMoney(totalFin) || "$0"), "disclosed financing", fin.length + " round" + (fin.length === 1 ? "" : "s") + " with amounts ¬∑ " + wl, "", ssIcon("coins", "ic-money")) +
+    ssItem(esc(fmtMoney(totalFin) || "$0"), "disclosed financing", fin.length + " round" + (fin.length === 1 ? "" : "s") + " with amounts · " + wl, "", ssIcon("coins", "ic-money")) +
     ssItem(fmtN(cnt("Financing")), "financings", wl, "", ssIcon("trend", "ic-fin")) +
     ssItem(fmtN(cnt("M&A")), "acquisitions", wl, "", ssIcon("merge", "ic-ma")) +
     ssItem(fmtN(cnt("Partnership")), "partnerships", wl, "", ssIcon("link", "ic-pa")) + "</div></div>";
-  h += secHead("Biggest moves", "largest amounts named in headlines ¬∑ " + wl, "") + (spots.length ? '<div class="grid g3">' + spots.map(spotCard).join("") + "</div>"
+  h += secHead("Biggest moves", "largest amounts named in headlines · " + wl, "") + (spots.length ? '<div class="grid g3">' + spots.map(spotCard).join("") + "</div>"
     : '<div class="glass empty" style="padding:22px">No deal amounts named in the ' + wl + ". Try a longer window.</div>");
   h += '<div class="grid deal-charts" style="margin:26px 0">' +
-    '<div class="glass chart-card"><h3>Disclosed financing by month</h3><div class="cap">Last 12 months, whatever the window ¬∑ sum of round sizes named in headlines</div>' +
+    '<div class="glass chart-card"><h3>Disclosed financing by month</h3><div class="cap">Last 12 months, whatever the window · sum of round sizes named in headlines</div>' +
       (hist.length ? monthChart(hist) : '<div class="empty">History builds after the first run.</div>') + "</div>" +
-    '<div class="glass chart-card"><h3>Largest disclosed rounds</h3><div class="cap">One bar per company, largest round ¬∑ ' + wl + "</div>" +
+    '<div class="glass chart-card"><h3>Largest disclosed rounds</h3><div class="cap">One bar per company, largest round · ' + wl + "</div>" +
       (top.length ? '<div class="hbars fin" style="margin-top:6px">' + top.map(n => '<div class="hb" data-tip="' + esc(n.t) + '"><span class="nm"><span class="logo" style="background:' + tint(n.co || n.t) +
-        '" aria-hidden="true">' + esc(initials(n.co || "?")) + "</span><span>" + esc(n.co || "‚Äî") + '</span></span><span class="tr"><span class="fill" style="width:' +
+        '" aria-hidden="true">' + esc(initials(n.co || "?")) + "</span><span>" + esc(n.co || "—") + '</span></span><span class="tr"><span class="fill" style="width:' +
         Math.max(2, 82 * n.amt / tmax) + '%"></span><span class="v">' + esc(fmtMoney(n.amt)) + "</span></span></div>").join("") + "</div>"
         : '<div class="empty">No disclosed rounds in the ' + wl + ".</div>") + "</div></div>";
   h += secHead("Stories", wl, "");
   h += '<div class="tabs" role="tablist" aria-label="Story type">' + [["rel", "For you"], ["all", "Everything"], ["deal", "All deals"], ["Financing", "Financing"], ["M&A", "M&A"],
-      ["Partnership", "Partnerships"], ["watch", "‚òÖ Watchlist"]].map(o => {
+      ["Partnership", "Partnerships"], ["watch", "★ Watchlist"]].map(o => {
       const on = newsS.kind === o[0], isK = ["Financing", "M&A", "Partnership"].indexOf(o[0]) !== -1;
       return '<button class="tab' + (on ? " on" : "") + '" role="tab" aria-selected="' + on + '" data-act="nw-set" data-key="kind" data-v="' + esc(o[0]) + '">' +
         (isK ? '<i class="kdot dtype-' + esc(o[0].replace("&", "")) + '"></i>' : "") + esc(o[1]) + '<span class="c">' + inDays.filter(n => kindOk(n, o[0])).length + "</span></button>";
     }).join("") + "</div>";
-  h += '<div class="toolbar">' + searchBox("nwQ", "nw-q", "Search headlines or companies‚Ä¶", newsS.q, "Search news") +
+  h += '<div class="toolbar">' + searchBox("nwQ", "nw-q", "Search headlines or companies…", newsS.q, "Search news") +
     winSeg("Time window") + "</div>";
   const brief = newsS.kind === "rel" && !q;
   const nd = list.filter(n => n.k).length, nw = list.filter(n => !n.k && n.w).length, nt = list.length - nd - nw;
   h += '<div class="resline"><span><b>' + fmtN(list.length) + "</b> " + (brief ? "stor" + (list.length === 1 ? "y" : "ies") + " for you in the " + wl + ": " +
     nd + " deal" + (nd === 1 ? "" : "s") + ", " + nw + " from your watchlist, " + nt + " on your topics"
     : "stor" + (list.length === 1 ? "y" : "ies") + " in the " + wl) + "</span></div>";
-  if (brief) return h + (list.length ? newsDigest(list) : emptyState("üì∞", "Nothing for you in this window", " Try a longer window, or look at Everything."));
+  if (brief) return h + (list.length ? newsDigest(list) : emptyState("📰", "Nothing for you in this window", " Try a longer window, or look at Everything."));
   h += slice.length ? '<div class="glass nlist">' + groupedRows(slice, n => newsRow(n)) + "</div>" +
-    (list.length > newsS.shown ? '<button class="loadmore" style="margin-top:16px" data-act="more" data-key="news">Show more ¬∑ ' + (list.length - newsS.shown) + " remaining</button>" : "")
-    : emptyState("üì∞", "Nothing matches", " Widen the lookback or clear the search.");
+    (list.length > newsS.shown ? '<button class="loadmore" style="margin-top:16px" data-act="more" data-key="news">Show more · ' + (list.length - newsS.shown) + " remaining</button>" : "")
+    : emptyState("📰", "Nothing matches", " Widen the lookback or clear the search.");
   return h;
 }
 
@@ -2735,24 +2735,24 @@ function viewPods() {
   const latest = {};
   all.forEach(e => { if (!latest[e.show] || e.d > latest[e.show]) latest[e.show] = e.d; });
 
-  let h = '<div class="ph"><div><h1>Podcasts</h1><p>For fun ‚Äî recent episodes from biotech, gene and cell therapy, science, clinical and startup shows. Tap a show to filter.</p></div></div>';
+  let h = '<div class="ph"><div><h1>Podcasts</h1><p>For fun — recent episodes from biotech, gene and cell therapy, science, clinical and startup shows. Tap a show to filter.</p></div></div>';
   h += '<div class="filters"><div class="seg pd-seg">' + ["all"].concat(cats).map(c => '<button data-act="pd-cat" data-v="' + esc(c) + '" class="' + (podS.cat === c ? "on" : "") + '">' +
       esc(c === "all" ? "All shows" : c) + "</button>").join("") + "</div>" +
     (podS.show ? '<button class="fchip" data-act="pd-show" data-v="">' + esc(podS.show) + ic("x") + "</button>" : "") +
     '<div class="search" style="min-width:200px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>' +
-    '<input id="pdQ" type="search" data-input="pd-q" placeholder="Search episodes‚Ä¶" value="' + esc(podS.q) + '" aria-label="Search episodes"></div></div>';
+    '<input id="pdQ" type="search" data-input="pd-q" placeholder="Search episodes…" value="' + esc(podS.q) + '" aria-label="Search episodes"></div></div>';
   h += '<div class="shelf" role="list">' + showNames.map(s =>
     '<button class="show' + (podS.show === s ? " on" : podS.show ? " dim" : "") + '" role="listitem" data-act="pd-show" data-v="' + esc(s) + '" data-tip="' +
       esc(s + (latest[s] ? "\nLatest: " + fmtD(latest[s]) : "")) + '">' + artImg(shows[s].img, s) + "<span>" + esc(s) + "</span></button>").join("") + "</div>";
   h += slice.length ? '<div class="grid g2">' + slice.map(e => {
     const eid = hashStr(e.u || e.t);
     return '<article class="glass ep">' + artImg((shows[e.show] || {}).img, e.show) + '<div class="bd"><div class="show-n">' + esc(e.show) + "</div><h3>" + A(e.u, esc(e.t)) + "</h3>" +
-      (e.sum ? "<p>" + esc(e.sum) + "</p>" : "") + '<div class="m"><span class="pill ' + (POD_CAT[e.cat] || "p-violet") + '">' + esc(e.cat) + "</span><span>" + esc(fmtD(e.d)) + " ¬∑ " + esc(ago(e.d)) + "</span>" +
-      (e.dur ? '<span class="sep">¬∑</span><span>' + ic("clock", ' style="width:13px;height:13px;vertical-align:-2px"') + " " + esc(e.dur) + "</span>" : "") +
+      (e.sum ? "<p>" + esc(e.sum) + "</p>" : "") + '<div class="m"><span class="pill ' + (POD_CAT[e.cat] || "p-violet") + '">' + esc(e.cat) + "</span><span>" + esc(fmtD(e.d)) + " · " + esc(ago(e.d)) + "</span>" +
+      (e.dur ? '<span class="sep">·</span><span>' + ic("clock", ' style="width:13px;height:13px;vertical-align:-2px"') + " " + esc(e.dur) + "</span>" : "") +
       (NEW.pods.has(eid) ? '<span class="pill p-new">NEW</span>' : "") + "</div>" +
       '<div class="pc-actions">' + A(e.u, ic("play") + "<span>Listen</span>", "act") + saveBtn("pod", eid, { t: e.t, u: e.u, show: e.show, d: e.d }) + "</div></div></article>";
-  }).join("") + "</div>" + (list.length > podS.shown ? '<button class="loadmore" style="margin-top:16px" data-act="more" data-key="pods">Show more ¬∑ ' + (list.length - podS.shown) + " remaining</button>" : "")
-    : emptyState("üéß", "No episodes match", " Pick another show or category.");
+  }).join("") + "</div>" + (list.length > podS.shown ? '<button class="loadmore" style="margin-top:16px" data-act="more" data-key="pods">Show more · ' + (list.length - podS.shown) + " remaining</button>" : "")
+    : emptyState("🎧", "No episodes match", " Pick another show or category.");
   return h;
 }
 
@@ -2761,11 +2761,11 @@ function viewPods() {
    ===================================================================== */
 function viewSaved() {
   const keys = Object.keys(saved).sort((a, b) => (saved[b]._at || 0) - (saved[a]._at || 0));
-  const groups = [["paper", "Papers", "üìÑ"], ["trial", "Trials", "üß™"], ["company", "Companies", "üè¢"], ["news", "Deals & news", "üí∏"], ["pod", "Episodes", "üéß"]];
-  let h = '<div class="ph"><div><h1>Saved</h1><p>Your reading list. Kept in this browser only ‚Äî export it to move it to another device.</p></div>' +
+  const groups = [["paper", "Papers", "📄"], ["trial", "Trials", "🧪"], ["company", "Companies", "🏢"], ["news", "Deals & news", "💸"], ["pod", "Episodes", "🎧"]];
+  let h = '<div class="ph"><div><h1>Saved</h1><p>Your reading list. Kept in this browser only — export it to move it to another device.</p></div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="export">' + ic("dl") + 'Export</button><button class="btn" data-act="import">' + ic("ul") +
     'Import</button><input type="file" id="importFile" accept="application/json,.json" hidden>' + (keys.length ? '<button class="btn" data-act="clear">' + ic("trash") + "Clear</button>" : "") + "</div></div>";
-  if (!keys.length) return h + emptyState("‚≠ê", "Nothing saved yet", " Use the ‚òÜ Save button on any paper, trial, company, deal or episode.");
+  if (!keys.length) return h + emptyState("⭐", "Nothing saved yet", " Use the ☆ Save button on any paper, trial, company, deal or episode.");
   groups.forEach(g => {
     const ks = keys.filter(k => (saved[k]._kind || k.split(":")[0]) === g[0]);
     if (!ks.length) return;
@@ -2773,7 +2773,7 @@ function viewSaved() {
       '<div class="glass panel">' + ks.map(k => {
         const r = saved[k];
         return '<div class="row" style="align-items:center"><div style="flex:1;min-width:0">' + (okUrl(r.u) ? A(r.u, esc(r.t), "t") : '<span class="t">' + esc(r.t) + "</span>") +
-          '<div class="m">' + esc(r.j || r.show || r.sp || r.src || "") + (r.d ? " ¬∑ " + esc(fmtD(r.d)) : "") + (r._at ? " ¬∑ saved " + esc(relTime(new Date(r._at).toISOString())) : "") + "</div></div>" +
+          '<div class="m">' + esc(r.j || r.show || r.sp || r.src || "") + (r.d ? " · " + esc(fmtD(r.d)) : "") + (r._at ? " · saved " + esc(relTime(new Date(r._at).toISOString())) : "") + "</div></div>" +
           '<button class="act on" data-act="unsave" data-k="' + esc(k) + '" title="Remove">' + ic("star") + "<span>Remove</span></button></div>";
       }).join("") + "</div>";
   });
@@ -2791,37 +2791,37 @@ function srcLabel(n) {
   let rest = m[2];
   const t = (DATA.topics || []).find(x => x.id === rest);
   if (t) rest = t.name;
-  rest = rest.replace(/^watch:/, "‚≠ê ").replace(/^q(\d)$/, "deal query $1");
-  return ({ epmc: "Europe PMC ¬∑ ", pubmed: "PubMed ¬∑ ", gnews: "Google News ¬∑ ", preprints: "" }[m[1]] || "") + rest;
+  rest = rest.replace(/^watch:/, "⭐ ").replace(/^q(\d)$/, "deal query $1");
+  return ({ epmc: "Europe PMC · ", pubmed: "PubMed · ", gnews: "Google News · ", preprints: "" }[m[1]] || "") + rest;
 }
 function viewStatus() {
   const st = DATA.status || {};
   const srcs = st.sources || {};
   const names = Object.keys(srcs);
   const groups = [
-    ["Literature APIs", "üìö", n => /^(epmc|pubmed|preprints|semanticscholar|literature)/.test(n)],
-    ["Journal feeds", "üì∞", n => /^journal:/.test(n)],
-    ["Clinical trials", "üß™", n => /^trials/.test(n)],
-    ["News & deals", "üí∏", n => /^(news|gnews|deal_backfill)/.test(n)],
-    ["Podcasts", "üéß", n => /^podcast/.test(n)],
-    ["Derived & safeguards", "üõ°Ô∏è", () => true]
+    ["Literature APIs", "📚", n => /^(epmc|pubmed|preprints|semanticscholar|literature)/.test(n)],
+    ["Journal feeds", "📰", n => /^journal:/.test(n)],
+    ["Clinical trials", "🧪", n => /^trials/.test(n)],
+    ["News & deals", "💸", n => /^(news|gnews|deal_backfill)/.test(n)],
+    ["Podcasts", "🎧", n => /^podcast/.test(n)],
+    ["Derived & safeguards", "🛡️", () => true]
   ];
   const used = new Set();
   const bad = names.filter(n => !srcs[n].ok);
   const sizes = st.sizes_kb || {};
   const totalKb = Object.values(sizes).reduce((a, b) => a + b, 0);
   const nr = nextRefresh();
-  let h = '<div class="ph"><div><h1>Status</h1><p>Every source is fetched on its own. When one fails, its previous results are kept and the failure is listed here ‚Äî a single broken feed never blanks the site.</p></div></div>';
+  let h = '<div class="ph"><div><h1>Status</h1><p>Every source is fetched on its own. When one fails, its previous results are kept and the failure is listed here — a single broken feed never blanks the site.</p></div></div>';
   const genAt = st.generated ? new Date(st.generated).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
   h += '<div class="glass sumstrip"><div class="ss-nums">' +
     ssItem((st.sources_ok || 0) + "<small>/" + names.length + "</small>", "sources healthy", bad.length ? bad.length + " failing" : "all OK") +
-    ssItem(esc(relTime(st.generated)), "last fetch", esc(genAt) + " ¬∑ took " + (st.elapsed_s || 0) + "s") +
-    ssItem(nr ? esc(nr.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })) : "‚Äî", "next scheduled", esc(CONFIG.refreshUtc.join(" & ")) + " UTC daily") +
-    ssItem((totalKb / 1024).toFixed(1) + "<small> MB</small>", "data size", Object.keys(sizes).length + " files ¬∑ abstracts load on demand") + "</div></div>";
+    ssItem(esc(relTime(st.generated)), "last fetch", esc(genAt) + " · took " + (st.elapsed_s || 0) + "s") +
+    ssItem(nr ? esc(nr.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })) : "—", "next scheduled", esc(CONFIG.refreshUtc.join(" & ")) + " UTC daily") +
+    ssItem((totalKb / 1024).toFixed(1) + "<small> MB</small>", "data size", Object.keys(sizes).length + " files · abstracts load on demand") + "</div></div>";
   if (loadErrors.length) h += '<div class="glass pad" style="margin-bottom:16px;border-color:#F6CFC9"><b>Some data files could not be loaded:</b> ' + esc(loadErrors.join(", ")) +
-    '. On a fresh repository, run the ‚ÄúUpdate data and deploy‚Äù workflow once from the Actions tab.</div>';
-  if (bad.length) h += '<div class="glass" style="margin-bottom:16px"><div class="grp-h"><h3>‚ö†Ô∏è Currently failing</h3></div><div class="src-grid" style="grid-template-columns:1fr">' +
-    bad.map(n => '<div class="src"><span class="sdot bad"></span><span class="nm" style="white-space:normal"><b>' + esc(srcLabel(n)) + "</b> ‚Äî " + esc(srcs[n].note || "") + "</span></div>").join("") + "</div></div>";
+    '. On a fresh repository, run the “Update data and deploy” workflow once from the Actions tab.</div>';
+  if (bad.length) h += '<div class="glass" style="margin-bottom:16px"><div class="grp-h"><h3>⚠️ Currently failing</h3></div><div class="src-grid" style="grid-template-columns:1fr">' +
+    bad.map(n => '<div class="src"><span class="sdot bad"></span><span class="nm" style="white-space:normal"><b>' + esc(srcLabel(n)) + "</b> — " + esc(srcs[n].note || "") + "</span></div>").join("") + "</div></div>";
   groups.forEach(g => {
     const ns = names.filter(n => !used.has(n) && g[2](n)).sort();
     ns.forEach(n => used.add(n));
@@ -2845,7 +2845,7 @@ function toast(msg) {
 }
 function toggleSave(k) {
   if (saved[k]) { delete saved[k]; toast("Removed from Saved"); }
-  else { const r = REG.get(k); if (!r) return; saved[k] = Object.assign({ _at: Date.now() }, r); toast("Saved ‚òÖ"); }
+  else { const r = REG.get(k); if (!r) return; saved[k] = Object.assign({ _at: Date.now() }, r); toast("Saved ★"); }
   LS.set("ll.saved.v1", saved);
 }
 function citation(p) {
@@ -2996,7 +2996,7 @@ document.addEventListener("scroll", () => tipEl.classList.remove("on"), { passiv
 document.addEventListener("error", ev => { if (ev.target && ev.target.tagName === "IMG") ev.target.classList.add("broken"); }, true);
 
 /* =====================================================================
-   Command palette (‚åòK)
+   Command palette (⌘K)
    ===================================================================== */
 let palItems = [], palSel = 0;
 function openModal(sel) {
@@ -3011,22 +3011,22 @@ function palSearch(qs) {
   const hit = s => terms.every(t => s.indexOf(t) !== -1);
   const groups = [];
   if (!terms.length) {
-    groups.push(["Jump to", ROUTES.map(r => ({ ic: "‚Üí", t: r.label, s: "Section", href: "#" + r.id, internal: true }))]);
+    groups.push(["Jump to", ROUTES.map(r => ({ ic: "→", t: r.label, s: "Section", href: "#" + r.id, internal: true }))]);
     groups.push(["Topics", (DATA.topics || []).map(t => ({ ic: t.icon, t: t.name, s: t.blurb, href: "#literature/" + t.id, internal: true }))]);
   } else {
     const rank = (arr, f) => arr.map(x => [x, f(x)]).filter(x => hit(x[1].toLowerCase()));
     groups.push(["Topics", rank(DATA.topics || [], t => t.name + " " + t.blurb).slice(0, 3).map(([t]) => ({ ic: t.icon, t: t.name, s: "Open topic", href: "#literature/" + t.id, internal: true }))]);
     groups.push(["Papers", rank(DATA.literature.items, p => p.t + " " + (p.j || "") + " " + (p.au || "") + " " + (p.kw || []).join(" "))
-      .sort((a, b) => b[0].tp[0][1] - a[0].tp[0][1]).slice(0, 7).map(([p]) => ({ ic: "üìÑ", t: p.t, s: (p.j || "") + " ¬∑ " + fmtD(p.d), href: p.u, rid: p.id }))]);
+      .sort((a, b) => b[0].tp[0][1] - a[0].tp[0][1]).slice(0, 7).map(([p]) => ({ ic: "📄", t: p.t, s: (p.j || "") + " · " + fmtD(p.d), href: p.u, rid: p.id }))]);
     groups.push(["Trials", rank(DATA.trials.items, t => t.t + " " + t.sp + " " + t.nct + " " + (t.c || []).join(" ")).slice(0, 5)
-      .map(([t]) => ({ ic: "üß™", t: t.t, s: t.sp + " ¬∑ " + shortPhase(t.ph) + " ¬∑ " + t.st, href: t.u }))]);
+      .map(([t]) => ({ ic: "🧪", t: t.t, s: t.sp + " · " + shortPhase(t.ph) + " · " + t.st, href: t.u }))]);
     groups.push(["Companies", rank(DATA.companies.items, c => c.name + " " + (c.mods || []).join(" ")).slice(0, 5)
-      .map(([c]) => ({ ic: "üè¢", t: c.name, s: [c.trials ? c.trials + " trials" : "", c.papers ? c.papers + " papers" : "", c.deals ? c.deals + " deals" : ""].filter(Boolean).join(" ¬∑ ") || "On radar",
+      .map(([c]) => ({ ic: "🏢", t: c.name, s: [c.trials ? c.trials + " trials" : "", c.papers ? c.papers + " papers" : "", c.deals ? c.deals + " deals" : ""].filter(Boolean).join(" · ") || "On radar",
                       href: coHref(c), internal: true }))]);
     groups.push(["Deals & news", rank(DATA.news.items, n => n.t + " " + (n.co || "") + " " + n.src).slice(0, 5)
-      .map(([n]) => ({ ic: "üí∏", t: n.t, s: n.src + " ¬∑ " + fmtD(n.d) + (n.amt ? " ¬∑ " + fmtMoney(n.amt) : ""), href: n.u }))]);
+      .map(([n]) => ({ ic: "💸", t: n.t, s: n.src + " · " + fmtD(n.d) + (n.amt ? " · " + fmtMoney(n.amt) : ""), href: n.u }))]);
     groups.push(["Episodes", rank(DATA.podcasts.items, e => e.t + " " + e.show).slice(0, 4)
-      .map(([e]) => ({ ic: "üéß", t: e.t, s: e.show + " ¬∑ " + fmtD(e.d), href: e.u }))]);
+      .map(([e]) => ({ ic: "🎧", t: e.t, s: e.show + " · " + fmtD(e.d), href: e.u }))]);
   }
   palItems = []; palSel = 0;
   let html = "";
@@ -3038,7 +3038,7 @@ function palSearch(qs) {
       html += '<div class="pal-i" data-pi="' + i + '"><span class="ic">' + esc(it.ic) + '</span><span class="tx"><div class="tt">' + esc(it.t) + '</div><div class="ss">' + esc(it.s || "") + "</div></span></div>";
     });
   });
-  $("#palRes").innerHTML = html || '<div class="empty" style="padding:30px">No matches for ‚Äú' + esc(qs) + "‚Äù</div>";
+  $("#palRes").innerHTML = html || '<div class="empty" style="padding:30px">No matches for “' + esc(qs) + "”</div>";
   palHighlight();
 }
 function palHighlight() {
@@ -3097,9 +3097,9 @@ document.addEventListener("keydown", ev => {
    Footer + boot
    ===================================================================== */
 function renderFooter() {
-  $("#footer").innerHTML = "<span>üß¨ Lab Literature" + (CONFIG.creator ? " ¬∑ made by <b>" + esc(CONFIG.creator) + "</b>" : "") +
-    " ¬∑ data from Europe PMC, PubMed, bioRxiv/medRxiv, journal feeds, ClinicalTrials.gov, Semantic Scholar, trade press &amp; public podcast feeds</span>" +
-    "<span>Refreshed twice daily by GitHub Actions ¬∑ press <kbd>?</kbd> for shortcuts</span>";
+  $("#footer").innerHTML = "<span>🧬 Lab Literature" + (CONFIG.creator ? " · made by <b>" + esc(CONFIG.creator) + "</b>" : "") +
+    " · data from Europe PMC, PubMed, bioRxiv/medRxiv, journal feeds, ClinicalTrials.gov, Semantic Scholar, trade press &amp; public podcast feeds</span>" +
+    "<span>Refreshed twice daily by GitHub Actions · press <kbd>?</kbd> for shortcuts</span>";
 }
 (async function boot() {
   renderFooter();
