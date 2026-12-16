@@ -73,7 +73,7 @@ def d(x):
 TOPICS = [
     {
         "id": "aav",
-        "icon": "ü¶†",
+        "icon": "🦠",
         "name": "AAV Engineering",
         "blurb": "Capsids, tropism, vectorology and AAV gene therapy",
         "featured": True,
@@ -94,7 +94,7 @@ TOPICS = [
     },
     {
         "id": "circuits",
-        "icon": "üßÆ",
+        "icon": "🧮",
         "name": "Genetic Circuits",
         "blurb": "Logic gating, synthetic gene circuits and programmable cell behaviour",
         "featured": True,
@@ -118,7 +118,7 @@ TOPICS = [
     },
     {
         "id": "synbio",
-        "icon": "üß¨",
+        "icon": "🧬",
         "name": "Synthetic Biology",
         "blurb": "Synthetic genomes, programmable biology and the broader toolbox",
         "featured": False,
@@ -137,7 +137,7 @@ TOPICS = [
     },
     {
         "id": "nonviral",
-        "icon": "üíâ",
+        "icon": "💉",
         "name": "Non-viral Delivery",
         "blurb": "LNPs, polymers, VLPs and other non-viral carriers",
         "featured": False,
@@ -157,7 +157,7 @@ TOPICS = [
     },
     {
         "id": "viral",
-        "icon": "üî¨",
+        "icon": "🔬",
         "name": "Viral Vectors",
         "blurb": "Lenti, adeno, retro, baculo and oncolytic platforms",
         "featured": False,
@@ -175,7 +175,7 @@ TOPICS = [
     },
     {
         "id": "cmc",
-        "icon": "üè≠",
+        "icon": "🏭",
         "name": "CMC & Manufacturing",
         "blurb": "Bioprocessing, GMP, scale-up and analytics for vectors and cells",
         "featured": False,
@@ -200,7 +200,7 @@ TOPICS = [
     },
     {
         "id": "hcc",
-        "icon": "üéØ",
+        "icon": "🎯",
         "name": "HCC",
         "blurb": "Hepatocellular carcinoma: immunotherapy and gene-based approaches",
         "featured": False,
@@ -220,7 +220,7 @@ TOPICS = [
     },
     {
         "id": "immuno",
-        "icon": "üõ°Ô∏è",
+        "icon": "🛡️",
         "name": "Solid-tumor Immunotherapy",
         "blurb": "CAR-T, TCR-T, in vivo CAR and engineered cell therapy for solid tumours",
         "featured": False,
@@ -543,7 +543,7 @@ def clean_text(s):
         s = TAG_RE.sub(" ", s)
         if s == prev:
             break
-    s = s.replace("¬†", " ")
+    s = s.replace(" ", " ")
     return WS_RE.sub(" ", s).strip()
 
 
@@ -665,7 +665,7 @@ def item_id(doi, title):
 def journal_key(journal):
     j = (journal or "").split(" : ")[0].split(": ")[0].lower().replace("&", " and ")
     j = re.sub(r"\(.*?\)", " ", j)
-    j = re.sub(r"[.,;()\[\]'‚Äô]", " ", j)
+    j = re.sub(r"[.,;()\[\]'’]", " ", j)
     j = re.sub(r"\s+", " ", j).strip()
     return j[4:] if j.startswith("the ") else j
 
@@ -1408,7 +1408,7 @@ def build_trials(prev):
 AMOUNT_RE = re.compile(
     r"(?:US)?\$\s?([0-9][0-9,]*(?:\.[0-9]+)?)\s*(billion|bn|million|mn|m\b|b\b)?",
     re.I)
-EUR_RE = re.compile(r"‚Ç¨\s?([0-9][0-9,]*(?:\.[0-9]+)?)\s*(billion|million|bn|mn|m\b|b\b)?", re.I)
+EUR_RE = re.compile(r"€\s?([0-9][0-9,]*(?:\.[0-9]+)?)\s*(billion|million|bn|mn|m\b|b\b)?", re.I)
 
 
 def parse_amount(text):
@@ -1513,12 +1513,12 @@ def guess_company(title):
     t = re.sub(r"\s+[-|]\s+[^-|]{2,40}$", "", t)   # trailing " - Source"
     t = re.sub(r"^[^:]{0,40}:\s+", "", t)          # leading "Exclusive: "
     # Prefer the capitalised run that sits right before a deal verb.
-    m = re.search(r"\b((?:[A-Z][\w&.'‚Äô\-]*\s?){1,4}?)\s+(?i:" + DEAL_VERBS + r")\b", t)
+    m = re.search(r"\b((?:[A-Z][\w&.'’\-]*\s?){1,4}?)\s+(?i:" + DEAL_VERBS + r")\b", t)
     cand = m.group(1).strip() if m else ""
     if not cand:
-        m = re.match(r"^((?:[A-Z][\w&.'‚Äô\-]*\s?){1,4})", t)
+        m = re.match(r"^((?:[A-Z][\w&.'’\-]*\s?){1,4})", t)
         cand = m.group(1).strip() if m else ""
-    cand = re.sub(r"[,:;.‚Äô']+$", "", cand).strip()
+    cand = re.sub(r"[,:;.’']+$", "", cand).strip()
     for _ in range(3):
         new = TRAILING_NOISE.sub("", cand).strip()
         if new == cand:
